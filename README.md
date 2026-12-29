@@ -1,5 +1,7 @@
 # C 语言期末训练营（普通静态网站版）
 
+在线地址：<https://alx697.github.io/c-study-training-room/>
+
 这是一个可以放到任何 HTTPS 静态网站空间上的普通网站版本。不需要登录 ChatGPT/OpenAI，不依赖后端服务，也没有访问口令。
 
 ## 文件
