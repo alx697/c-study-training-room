@@ -928,6 +928,24 @@ window.addEventListener('appinstalled',()=>{
   window.__installPrompt=null;
   if(tab==='sync')render();
 });
+(async()=>{
+  const restore=new URLSearchParams(location.search).get('restore');
+  if(!restore||!/^[a-z0-9]{16,48}$/i.test(restore))return;
+  try{
+    const response=await fetch('./restore/'+restore+'.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('restore link not found');
+    const backup=await response.json();
+    const notice=mergeProgress(backup);
+    portableNotice='已恢复之前的学习进度。'+notice;
+    history.replaceState(null,'',location.pathname);
+    render();
+    window.scrollTo(0,0);
+  }catch{
+    portableNotice='恢复链接已失效；题库仍可正常使用，也可以手动导入进度文件。';
+    history.replaceState(null,'',location.pathname);
+    render();
+  }
+})();
 </script></body></html>
 
 
